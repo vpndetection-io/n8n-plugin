@@ -5,7 +5,7 @@
 
 The official [VPNDetection](https://vpndetection.io) node for [n8n](https://n8n.io).
 
-It looks up an IP address in a workflow, and works with no key on the free plan.
+It looks up an IP address in a workflow, and works with no key.
 
 ## Getting Started
 
@@ -15,11 +15,11 @@ In n8n, open Settings > Community Nodes, choose Install, and enter `n8n-nodes-vp
 
 | Resource | Operation | Answers |
 |---|---|---|
-| IP Address | Look Up | Whether it's a VPN, Tor or a relay, its country and network with no key; the rest of your plan's fields with one |
+| IP Address | Look Up | Whether it's Tor or a relay, its country and network, and whether it's a VPN on only some lookups with no key; the VPN flag on every lookup with a free key, and the rest of your plan's fields with a paid one |
 
 Each answer is the API's JSON as is, one item per input item. The node is usable as a tool by n8n's AI Agent.
 
-Once your organization's lookups with every field are used up, a lookup with a key fails. Turn on Continue On Fail to carry on with the basics: the item holds the `error`, and the answer as `result`. A lookup the API refuses fails with the API's own message.
+Once your organization's quota is used up, a lookup with a key fails with the API's own message until the quota resets, as does any lookup the API refuses. With Continue On Fail on, the item holds the `error` instead.
 
 ## Example Workflow
 
@@ -40,7 +40,7 @@ Paste this into an n8n canvas: a manual trigger, then the VPNDetection node look
 
 ## Credentials
 
-Authentication defaults to None, which answers the free plan's fields. For every field your plan includes, set Authentication to API Key and create an VPNDetection API credential with a key from the [console](https://app.vpndetection.io), with the Lookups scope. The credential's test checks the key without spending a lookup.
+Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan's key answers every field the plan includes. Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
 
 ## Compatibility
 

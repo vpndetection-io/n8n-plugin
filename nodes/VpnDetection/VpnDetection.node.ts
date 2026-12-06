@@ -18,8 +18,8 @@ const USER_AGENT = `vpndetection-n8n/${version}`;
 // An answer past the organization's lookups with every field carries `cap_reached: true` and the basics
 // alone. It fails the item, so a workflow built on the other fields never runs on without them.
 const CAPPED = 'Your organization\'s lookups with every field are used up, so this answer has the basics';
-const CAPPED_DESCRIPTION = 'They reset with the day on a free key. On a paid plan, raise the overage cap in ' +
-    'Billing. The answer\'s basics are in the item\'s result when Continue On Fail is on.';
+const CAPPED_DESCRIPTION = 'They come back when your organization\'s quota resets. The answer\'s basics are in ' +
+    'the item\'s result when Continue On Fail is on.';
 
 type Resource = 'ip';
 
@@ -54,12 +54,12 @@ export class VpnDetection implements INodeType {
                     {
                         name: 'None',
                         value: 'none',
-                        description: 'The free plan\'s fields, with no key',
+                        description: 'Tor, relay, country and network, and the VPN flag on only some lookups',
                     },
                     {
                         name: 'API Key',
                         value: 'apiKey',
-                        description: 'Every field your plan includes',
+                        description: 'Every field your plan includes. A free key keeps the VPN flag.',
                     },
                 ],
                 default: 'none',
