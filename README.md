@@ -7,6 +7,8 @@ The official [VPNDetection](https://vpndetection.io) node for [n8n](https://n8n.
 
 It looks up an IP address in a workflow, and works with no key.
 
+n8n has verified it: [VPNDetection on n8n](https://n8n.io/integrations/vpndetection/).
+
 ## Getting Started
 
 In n8n, open Settings > Community Nodes, choose Install, and enter `n8n-nodes-vpndetection`. Then add the VPNDetection node to a workflow. Self-hosted n8n can also take it with `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`: without that flag, npm also installs n8n's own `n8n-workflow`, whose native module fails to build in n8n's Docker image.
