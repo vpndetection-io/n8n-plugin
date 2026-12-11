@@ -11,7 +11,7 @@ n8n has verified it: [VPNDetection on n8n](https://n8n.io/integrations/vpndetect
 
 ## Getting Started
 
-In n8n, open Settings > Community Nodes, choose Install, and enter `n8n-nodes-vpndetection`. Then add the VPNDetection node to a workflow. Self-hosted n8n can also take it with `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`: without that flag, npm also installs n8n's own `n8n-workflow`, whose native module fails to build in n8n's Docker image.
+In n8n, click + in the editor's top right to open the nodes panel, search for VPNDetection, and install the one marked verified. Then add it to a workflow like any other node. Settings > Community Nodes takes it too, as `n8n-nodes-vpndetection`, and self-hosted n8n can also take it with `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`: without that flag, npm also installs n8n's own `n8n-workflow`, whose native module fails to build in n8n's Docker image.
 
 ## Operations
 
