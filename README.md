@@ -46,7 +46,7 @@ Paste this into an n8n canvas: a manual trigger, then the VPNDetection node look
 
 ## Credentials
 
-Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan's key answers every field the plan includes. Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
+Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan answers more fields, at the volume you need ([pricing](https://vpndetection.io/pricing)). Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
 
 ## Compatibility
 
