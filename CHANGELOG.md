@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.1.1 - 2026-12-15
+
+### Documentation
+
+- README: a paid plan answers more fields, at the volume you need ([`ba802ac`](https://github.com/vpndetection-io/n8n-plugin/commit/ba802acd1258c157ff7388c6d34d7a14882ea932))
+
 ## 0.1.0 - 2026-12-07
 
 ### Features
