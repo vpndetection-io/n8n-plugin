@@ -5,7 +5,7 @@
 
 The official [VPNDetection](https://vpndetection.io) node for [n8n](https://n8n.io).
 
-It looks up an IP address in a workflow, and works with no key.
+It looks up an IP address in a workflow, with a free key from the [console](https://app.vpndetection.io).
 
 n8n has verified it: [VPNDetection on n8n](https://n8n.io/integrations/vpndetection/).
 
@@ -21,22 +21,22 @@ Settings > Community Nodes takes it too, as `n8n-nodes-vpndetection`, and self-h
 
 | Resource | Operation | Answers |
 |---|---|---|
-| IP Address | Look Up | Whether it's Tor or a relay, its country and network, and whether it's a VPN on only some lookups with no key; the VPN flag on every lookup with a free key, and the rest of your plan's fields with a paid one |
+| IP Address | Look Up | Whether it's a VPN, Tor or a relay, and its country and network, with a free key; the rest of your plan's fields with a paid one |
 
 Each answer is the API's JSON as is, one item per input item. The node is usable as a tool by n8n's AI Agent.
 
-Once your organization's quota is used up, a lookup with a key fails with the API's own message until the quota resets, as does any lookup the API refuses. With Continue On Fail on, the item holds the `error` instead.
+Once your organization's quota is used up, a lookup fails with the API's own message until the quota resets, as does any lookup the API refuses. With Continue On Fail on, the item holds the `error` instead.
 
 ## Example Workflow
 
-Paste this into an n8n canvas: a manual trigger, then the VPNDetection node looking up `8.8.8.8` with no key.
+Paste this into an n8n canvas: a manual trigger, then the VPNDetection node looking up `8.8.8.8`. Pick your VPNDetection API credential in the node before running it.
 
 ```json
 {
   "nodes": [
     {"name": "When clicking 'Execute workflow'", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {}},
     {"name": "VPNDetection", "type": "n8n-nodes-vpndetection.vpnDetection", "typeVersion": 1, "position": [220, 0],
-     "parameters": {"resource": "ip", "operation": "lookup", "ip": "8.8.8.8"}}
+     "parameters": {"authentication": "apiKey", "resource": "ip", "operation": "lookup", "ip": "8.8.8.8"}}
   ],
   "connections": {
     "When clicking 'Execute workflow'": {"main": [[{"node": "VPNDetection", "type": "main", "index": 0}]]}
@@ -46,7 +46,7 @@ Paste this into an n8n canvas: a manual trigger, then the VPNDetection node look
 
 ## Credentials
 
-Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan answers more fields, at the volume you need ([pricing](https://vpndetection.io/pricing)). Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
+A free key from the [console](https://app.vpndetection.io), with no card, checks for VPNs, Tor and relays on your organization's quota, and a paid plan answers more fields, at the volume you need ([pricing](https://vpndetection.io/pricing)). Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
 
 ## Compatibility
 
