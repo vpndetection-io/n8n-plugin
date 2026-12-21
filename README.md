@@ -1,9 +1,9 @@
-# [<img src="https://s3.vpndetection.io/vpndetection-public/brand/mark.svg" alt="VPNDetection" height="28"/>](https://vpndetection.io/) VPNDetection n8n Node
+# [<img src="https://s3.vpndetection.io/vpndetection-public/brand/mark.svg" alt="VPNDetection" height="28"/>](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin) VPNDetection n8n Node
 
 [![npm](https://img.shields.io/npm/v/n8n-nodes-vpndetection)](https://www.npmjs.com/package/n8n-nodes-vpndetection)
 [![license](https://img.shields.io/github/license/vpndetection-io/n8n-plugin)](LICENSE)
 
-The official [VPNDetection](https://vpndetection.io) node for [n8n](https://n8n.io).
+The official [VPNDetection](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin) node for [n8n](https://n8n.io).
 
 It looks up an IP address in a workflow, and works with no key.
 
@@ -46,7 +46,7 @@ Paste this into an n8n canvas: a manual trigger, then the VPNDetection node look
 
 ## Credentials
 
-Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan answers more fields, at the volume you need ([pricing](https://vpndetection.io/pricing)). Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms) and [privacy policy](https://vpndetection.io/privacy).
+Authentication defaults to None, which needs no account. A free key from the [console](https://app.vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin), with no card, keeps the VPN flag on every lookup, on your organization's quota, and a paid plan answers more fields, at the volume you need ([pricing](https://vpndetection.io/pricing?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin)). Set Authentication to API Key and create a VPNDetection API credential with the key, with the Lookups scope. The credential's test checks the key without spending a lookup. Using the API means accepting VPNDetection's [terms](https://vpndetection.io/terms?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin) and [privacy policy](https://vpndetection.io/privacy?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin).
 
 ## Compatibility
 
@@ -64,7 +64,7 @@ There are official VPNDetection client libraries available for many languages in
 
 VPN Detection API: Accurate anonymity detection identifying VPNs, residential proxies, hosting servers, Tor nodes, CDNs, relays and more.
 
-[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.vpndetection.io/vpndetection-public/brand/logo-dark.svg"><img src="https://s3.vpndetection.io/vpndetection-public/brand/logo.svg" alt="VPNDetection" height="40"/></picture>](https://vpndetection.io/)
+[<picture><source media="(prefers-color-scheme: dark)" srcset="https://s3.vpndetection.io/vpndetection-public/brand/logo-dark.svg"><img src="https://s3.vpndetection.io/vpndetection-public/brand/logo.svg" alt="VPNDetection" height="40"/></picture>](https://vpndetection.io/?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin)
 
 ## License
 
