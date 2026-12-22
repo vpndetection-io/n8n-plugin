@@ -9,7 +9,8 @@
 #
 # n8n's lint looks for package.json from the file upwards and stops one level
 # short of the root, so the repo is mounted two levels deep, never at /app. The
-# scan runs with peers on: the repo's legacy-peer-deps would drop its n8n-workflow.
+# scan runs with peers on: the repo's legacy-peer-deps would drop its n8n-workflow. It runs no
+# install script: ssh2's optional native build hangs, and its JavaScript crypto does.
 
 set -euo pipefail
 
@@ -28,7 +29,8 @@ main() {
     docker run --rm --memory 6g --cpus 4 -e CI=true -v "$repo":/work/n8n-plugin \
         -v "$repo/.git":/work/n8n-plugin/.git:ro -w /work/n8n-plugin \
         "$NODE_IMAGE" sh -c 'npm ci --ignore-scripts --no-audit --no-fund && npm run build && npm run lint &&
-            npm_config_legacy_peer_deps=false npx -y @n8n/scan-community-package@0.44.0 /work/n8n-plugin'
+            npm_config_legacy_peer_deps=false npm_config_ignore_scripts=true \
+            npx -y @n8n/scan-community-package@0.44.0 /work/n8n-plugin'
     run_workflow "$repo" "$HOME_DIR" keyless e2eKeyless0001
     if [ -n "${VPNDETECTION_KEY:-}" ]; then
         run_workflow "$repo" "$HOME_DIR" keyed e2eKeyed000001
