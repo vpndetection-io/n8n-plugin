@@ -50,7 +50,7 @@ Authentication defaults to None, which needs no account. A free key from the [co
 
 ## Compatibility
 
-Tested with n8n 3.5.6 (`scripts/e2e.sh`, which runs the node inside n8n's own image).
+Tested with n8n 3.7.0 (`scripts/e2e.sh`, which runs the node inside n8n's own image).
 
 ## Development
 
