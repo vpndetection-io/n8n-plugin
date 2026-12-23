@@ -26,6 +26,10 @@ const NOTHING = 'Nothing to look up';
 // Long enough for any answer, and short enough that a sign-up form waiting on the workflow isn't held up.
 const TIMEOUT_MS = 2500;
 
+// The API's paths hold more than addresses: `myip` answers for whoever asks, which here is the n8n server. What
+// passes this and is no address, the API refuses.
+const ADDRESS = /^(?=.*[.:])[\da-f.:]+(%\S+)?$/i;
+
 type Resource = 'ip';
 
 export class VpnDetection implements INodeType {
@@ -139,12 +143,21 @@ export class VpnDetection implements INodeType {
                 }
                 throw new NodeOperationError(this.getNode(), NOTHING, { itemIndex: i });
             }
+            if (resource === 'ip' && !ADDRESS.test(value)) {
+                const message = `"${value}" is not an IP address`;
+                if (this.continueOnFail()) {
+                    out.push({ json: { error: message }, pairedItem: { item: i } });
+                    continue;
+                }
+                throw new NodeOperationError(this.getNode(), message, { itemIndex: i });
+            }
+            const timeout = Number(this.getNodeParameter('options.timeout', i, TIMEOUT_MS));
             const options: IHttpRequestOptions = {
                 method: 'GET',
                 url: BASE_URL + lookupPath(resource, value),
                 headers: { 'User-Agent': USER_AGENT },
                 json: true,
-                timeout: this.getNodeParameter('options.timeout', i, TIMEOUT_MS) as number,
+                timeout: timeout > 0 ? timeout : TIMEOUT_MS,
             };
             let answer: IDataObject;
             try {
@@ -164,7 +177,9 @@ export class VpnDetection implements INodeType {
             }
             if (answer.cap_reached === true) {
                 if (this.continueOnFail()) {
-                    out.push({ json: { error: CAPPED, result: answer }, pairedItem: { item: i } });
+                    // n8n sends an item to the error output only when it holds nothing beside `error` and `details`.
+                    const basics = this.getNode().onError === 'continueErrorOutput' ? 'details' : 'result';
+                    out.push({ json: { error: CAPPED, [basics]: answer }, pairedItem: { item: i } });
                     continue;
                 }
                 throw new NodeOperationError(this.getNode(), CAPPED, {
