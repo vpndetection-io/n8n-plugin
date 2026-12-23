@@ -32,7 +32,8 @@ const checks = kind === 'keyed' ? [
 ] : kind === 'stub-spent' ? [
     ['Spent day, stopping', (j, e) => e?.message === SPENT, "a spent day stops the workflow under the API's own words"],
 ] : [
-    ['IP', (j) => j.ip === '8.8.8.8' && j.asn?.asn === 15169 && j.is_vpn === false, 'keyless IPv4'],
+    // Without a key only some lookups carry is_vpn, so an address that ran a few of these today gets none.
+    ['IP', (j) => j.ip === '8.8.8.8' && j.asn?.asn === 15169 && j.is_tor === false && j.is_vpn !== true, 'keyless IPv4'],
     ['IPv6', (j) => j.ip === '2606:4700:4700::1111' && j.asn?.asn === 13335, 'keyless IPv6'],
 ];
 for (const [node, ok, what] of checks) {
