@@ -1,6 +1,6 @@
 {
     "name": "n8n-nodes-vpndetection",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "description": "Look up IP addresses in VPNDetection from n8n workflows.",
     "license": "MIT",
     "homepage": "https://vpndetection.io",
