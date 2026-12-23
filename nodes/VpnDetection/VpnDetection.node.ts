@@ -21,6 +21,11 @@ const CAPPED = 'Your organization\'s lookups with every field are used up, so th
 const CAPPED_DESCRIPTION = 'They come back when your organization\'s quota resets. The answer\'s basics are in ' +
     'the item\'s result when Continue On Fail is on.';
 
+const NOTHING = 'Nothing to look up';
+
+// Long enough for any answer, and short enough that a sign-up form waiting on the workflow isn't held up.
+const TIMEOUT_MS = 2500;
+
 type Resource = 'ip';
 
 export class VpnDetection implements INodeType {
@@ -100,6 +105,23 @@ export class VpnDetection implements INodeType {
                 description: 'The IPv4 or IPv6 address to look up',
                 displayOptions: { show: { resource: ['ip'] } },
             },
+            {
+                displayName: 'Options',
+                name: 'options',
+                type: 'collection',
+                placeholder: 'Add option',
+                default: {},
+                options: [
+                    {
+                        displayName: 'Timeout',
+                        name: 'timeout',
+                        type: 'number',
+                        typeOptions: { minValue: 1 },
+                        default: TIMEOUT_MS,
+                        description: 'How many milliseconds to wait for the answer before the item fails',
+                    },
+                ],
+            },
         ],
     };
 
@@ -108,15 +130,21 @@ export class VpnDetection implements INodeType {
         const out: INodeExecutionData[] = [];
         for (let i = 0; i < items.length; i++) {
             const resource = this.getNodeParameter('resource', i) as Resource;
-            const value = (this.getNodeParameter(resource, i) as string).trim();
+            // An expression that finds nothing gives null or undefined, whatever the field's type.
+            const value = String(this.getNodeParameter(resource, i) ?? '').trim();
             if (value === '') {
-                throw new NodeOperationError(this.getNode(), 'Nothing to look up', { itemIndex: i });
+                if (this.continueOnFail()) {
+                    out.push({ json: { error: NOTHING }, pairedItem: { item: i } });
+                    continue;
+                }
+                throw new NodeOperationError(this.getNode(), NOTHING, { itemIndex: i });
             }
             const options: IHttpRequestOptions = {
                 method: 'GET',
                 url: BASE_URL + lookupPath(resource, value),
                 headers: { 'User-Agent': USER_AGENT },
                 json: true,
+                timeout: this.getNodeParameter('options.timeout', i, TIMEOUT_MS) as number,
             };
             let answer: IDataObject;
             try {

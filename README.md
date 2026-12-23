@@ -25,7 +25,7 @@ Settings > Community Nodes takes it too, as `n8n-nodes-vpndetection`, and self-h
 
 Each answer is the API's JSON as is, one item per input item. The node is usable as a tool by n8n's AI Agent.
 
-Once your organization's quota is used up, a lookup with a key fails with the API's own message until the quota resets, as does any lookup the API refuses. With Continue On Fail on, the item holds the `error` instead.
+Once your organization's quota is used up, a lookup with a key fails with the API's own message until the quota resets, as does any lookup the API refuses. An item with no address fails too, and so does a lookup with no answer after 2.5 seconds, which the **Timeout** option changes. With Continue On Fail on, the item holds the `error` instead and the rest still run. With its error output on, the item goes there.
 
 ## Example Workflow
 
