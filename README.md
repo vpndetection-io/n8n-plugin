@@ -105,7 +105,7 @@ Only the address, your key and the node's version are sent, under our [terms](ht
 
 ## Install it by hand
 
-On an n8n of your own, **Settings** > **Community nodes** takes `n8n-nodes-vpndetection`. So does `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`. The flag keeps npm from fetching `n8n-workflow` too, which fails to build inside n8n's Docker image. The node is tested with n8n 3.7.0.
+On an n8n of your own, **Settings** > **Community nodes** takes `n8n-nodes-vpndetection`. So does `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`. The flag keeps npm from fetching `n8n-workflow` too, which fails to build inside n8n's Docker image. The node is tested with n8n 3.7.4.
 
 `scripts/e2e.sh` builds the node, lints it and runs the workflows in `e2e/`, all in Docker.
 
