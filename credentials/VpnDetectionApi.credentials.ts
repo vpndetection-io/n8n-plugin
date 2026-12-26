@@ -24,7 +24,7 @@ export class VpnDetectionApi implements ICredentialType {
             default: '',
             required: true,
             description: 'An API key from the <a href="https://app.vpndetection.io">VPNDetection console</a>, with the ' +
-                'Lookups scope. A free key, with no card, keeps the VPN flag. ' +
+                'IP lookup permission. A free key, with no card, keeps the VPN flag. ' +
                 '<a href="https://vpndetection.io/terms">Terms</a> and ' +
                 '<a href="https://vpndetection.io/privacy">privacy</a>.',
         },

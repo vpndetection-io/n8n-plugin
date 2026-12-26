@@ -15,7 +15,7 @@
 set -euo pipefail
 
 NODE_IMAGE="node:24.15.0-bookworm"
-N8N_IMAGE="n8nio/n8n:3.7.0"
+N8N_IMAGE="n8nio/n8n:3.7.4"
 PKG="n8n-nodes-vpndetection"
 
 main() {
@@ -40,6 +40,7 @@ main() {
     stand_in "$repo" "$HOME_DIR"
     run_workflow "$repo" "$HOME_DIR" stub e2eStub0000001
     run_workflow "$repo" "$HOME_DIR" stub-spent e2eStubSpent01
+    run_workflow "$repo" "$HOME_DIR" stub-nokey e2eStubNoKey01
 }
 
 cleanup() {

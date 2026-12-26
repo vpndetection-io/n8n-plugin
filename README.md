@@ -11,11 +11,13 @@ In the editor, press **+**, search for VPNDetection, and install the one marked 
 
 ![Installing the VPNDetection node from n8n's nodes panel](assets/install.gif)
 
-The node starts out on no account at all, so give it a key before anything else.
+Then give it a key, as below. Before 0.3.0 the node started out on no account at all, and after a few lookups its answers no longer said whether an address is a VPN's.
 
 ## Credentials
 
-Open the node, change **Authentication** from **None** to **API Key**, and create a credential with a key from [our console](https://app.vpndetection.io/api/keys?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin). A free one, with no card, answers for VPNs, Tor and relays. The key needs the **IP lookup** permission, which the `Default` key of a new account has, and testing the credential uses none of your quota.
+Open the node and create a credential with a key from [our console](https://app.vpndetection.io/api/keys?utm_source=readme&utm_medium=referral&utm_campaign=n8n-plugin). A free one, with no card, answers for VPNs, Tor and relays. The key needs the **IP lookup** permission, which the `Default` key of a new account has, and testing the credential uses none of your quota.
+
+If **Authentication** is on **None**, change it to **API Key** first. A node added before 0.3.0 stays the way it was, so look at those in your older workflows too.
 
 ## Sort demo requests by what they came through
 
@@ -95,7 +97,7 @@ Attach VPNDetection to the **Tool** input of an AI Agent, give it the key as abo
 
 | Setting | What it takes |
 | --- | --- |
-| **Authentication** | **API Key**. It starts at **None**, and an imported node may be on it too. |
+| **Authentication** | **API Key**, where a new node starts. One added before 0.3.0 may be on **None**, and so may an imported one. |
 | **IP Address** | One IPv4 or IPv6 address for each item. |
 | **Options** > **Timeout** | Milliseconds until a lookup counts as failed, 2500 at first (from 0.2.0). |
 
@@ -105,13 +107,13 @@ Only the address, your key and the node's version are sent, under our [terms](ht
 
 ## Install it by hand
 
-On an n8n of your own, **Settings** > **Community nodes** takes `n8n-nodes-vpndetection`. So does `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`. The flag keeps npm from fetching `n8n-workflow` too, which fails to build inside n8n's Docker image. The node is tested with n8n 3.7.0.
+On an n8n of your own, **Settings** > **Community nodes** takes `n8n-nodes-vpndetection`. So does `npm install --legacy-peer-deps n8n-nodes-vpndetection` in `~/.n8n/nodes`. The flag keeps npm from fetching `n8n-workflow` too, which fails to build inside n8n's Docker image. The node is tested with n8n 3.7.4.
 
 `scripts/e2e.sh` builds the node, lints it and runs the workflows in `e2e/`, all in Docker.
 
 ## Other Libraries
 
-There are official VPNDetection client libraries available for many languages including PHP, Python, Go, Java, and Ruby. See our GitHub at https://github.com/vpndetection-io for more.
+There are official VPNDetection client libraries available for many languages including PHP, Python, Go, Java, Ruby, and many popular frameworks such as Django, Rails, and Laravel. See our GitHub at https://github.com/vpndetection-io for more.
 
 ## About VPNDetection
 

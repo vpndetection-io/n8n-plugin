@@ -4,28 +4,34 @@ import { readFileSync } from 'node:fs';
 
 const [file, kind, version] = process.argv.slice(2);
 const text = readFileSync(file, 'utf8');
+if (kind === 'stub-nokey') {
+    // n8n refuses to run a node that lacks its credential, so there is no run to read.
+    const asked = /credential/i.test(text) && !text.includes('"is_tor"');
+    console.log(`${asked ? 'ok' : 'FAIL'}: a new node with no credential asks for one, and looks nothing up${asked ? '' : `: ${text.slice(-600)}`}`);
+    process.exit(asked ? 0 : 1);
+}
 // The run's JSON starts and ends at a line's start; a workflow a node stops prints its error after it.
 const start = text.indexOf('\n{') + 1;
 const runData = JSON.parse(text.slice(start, text.indexOf('\n}', start) + 2)).data.resultData.runData;
 let failed = 0;
 
-const CAPPED = "Your organization's lookups with every field are used up, so this answer has the basics";
+const CAPPED = "Your organization's quota is used up";
 const SPENT = 'lookups without an API key are used up for today; a free key answers on: https://app.vpndetection.io/auth/signup';
 
 const checks = kind === 'keyed' ? [
-    // Past its organization's lookups with every field a key's answer fails the item, and the IP node
-    // continues on fail, so its item is the error and the basics, which the shared CI key gets late in its day.
-    ['IP', (j) => (j.ip === '146.70.116.130' && typeof j.is_vpn === 'boolean') || (j.error === CAPPED && j.result?.ip === '146.70.116.130'), 'a key answers is_vpn, or the capped error and the basics once its full answers are spent'],
+    ['IP', (j) => j.ip === '146.70.116.130' && typeof j.is_vpn === 'boolean', 'a key answers is_vpn'],
     ['Bad IP', (j) => typeof j.error === 'string' && j.error !== '', 'a bad address is an error item'],
     ['Bad key', (j) => /401|invalid API key|Authorization failed/i.test(j.error ?? ''), 'a bad key answers 401'],
 ] : kind === 'stub' ? [
-    ['Capped', (j) => j.error === CAPPED && j.result?.cap_reached === true && j.result?.asn?.asn === 9009, 'a capped answer fails the item, with its basics as the result'],
+    ['Capped', (j) => j.error === CAPPED && j.result?.cap_reached === true && j.result?.asn?.asn === 9009, 'a capped answer fails the item, with the answer as the result'],
     ['Full', (j) => j.ip === '1.1.1.1' && j.cap_reached === false && j.error === undefined, 'an answer within the lookups is the item'],
     ['Full', (j) => j.user_agent === `vpndetection-n8n/${version}`, 'a lookup names the node and its version, brand first'],
     ['Spent day', (j) => j.error === SPENT, "a spent day without a key is the API's own words"],
+    ['Version 2', (j) => j.ip === '1.1.1.1' && j.error === undefined, 'a new node left as it comes sends its key'],
+    ['Version 2, None', (j) => j.error === SPENT, 'a new node set to None sends no key'],
     ['No answer', (j, e, run) => /time/i.test(j.error ?? '') && run.executionTime < 8000, 'an answer that never comes fails the item in 2.5 s, whatever an empty Timeout says'],
     ['No address', (j, e, run) => run.data.main[0].length === 0 && run.data.main[1]?.[0]?.json.error === 'Nothing to look up', 'an item with no address goes to the error output'],
-    ['Capped aside', (j, e, run) => run.data.main[0].length === 0 && run.data.main[1]?.[0]?.json.error === CAPPED && run.data.main[1][0].json.details?.cap_reached === true, 'a capped answer goes to the error output, with its basics as the details'],
+    ['Capped aside', (j, e, run) => run.data.main[0].length === 0 && run.data.main[1]?.[0]?.json.error === CAPPED && run.data.main[1][0].json.details?.cap_reached === true, 'a capped answer goes to the error output, with the answer as the details'],
     ['Each row', (j, e, run) => run.data.main[0].length === 3 && j.error === 'Nothing to look up' && run.data.main[0][2].json.ip === '1.1.1.1', 'a row with no address fails alone, and the others are looked up'],
     ['Each row', (j, e, run) => run.data.main[0][1]?.json.error === '"myip" is not an IP address', "a word the API answers for the caller's own address fails the item"],
     ['Capped, stopping', (j, e) => e?.message === CAPPED, 'without Continue On Fail a capped answer stops the workflow'],

@@ -15,11 +15,10 @@ const BASE_URL = 'https://api.vpndetection.io';
 // Brand first, as every VPNDetection client names itself, so the API's usage counts the node's lookups.
 const USER_AGENT = `vpndetection-n8n/${version}`;
 
-// An answer past the organization's lookups with every field carries `cap_reached: true` and the basics
-// alone. It fails the item, so a workflow built on the other fields never runs on without them.
-const CAPPED = 'Your organization\'s lookups with every field are used up, so this answer has the basics';
-const CAPPED_DESCRIPTION = 'They come back when your organization\'s quota resets. The answer\'s basics are in ' +
-    'the item\'s result when Continue On Fail is on.';
+// The API answers a used-up quota with a 429. An answer that says `cap_reached: true` means the same and may lack
+// fields, so it fails the item too, and a workflow built on those fields never runs on without them.
+const CAPPED = 'Your organization\'s quota is used up';
+const CAPPED_DESCRIPTION = 'Lookups answer again when it resets.';
 
 const NOTHING = 'Nothing to look up';
 
@@ -32,13 +31,27 @@ const ADDRESS = /^(?=.*[.:])[\da-f.:]+(%\S+)?$/i;
 
 type Resource = 'ip';
 
+const AUTHENTICATIONS = [
+    {
+        name: 'None',
+        value: 'none',
+        description: 'Tor, relay, country and network, and the VPN flag on only some lookups',
+    },
+    {
+        name: 'API Key',
+        value: 'apiKey',
+        description: 'Every field your plan includes. A free key keeps the VPN flag.',
+    },
+];
+
 export class VpnDetection implements INodeType {
     description: INodeTypeDescription = {
         displayName: 'VPNDetection',
         name: 'vpnDetection',
         icon: { light: 'file:vpndetection.svg', dark: 'file:vpndetection.svg' },
         group: ['transform'],
-        version: [1],
+        version: [1, 2],
+        defaultVersion: 2,
         subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
         description: 'Look up an IP address in VPNDetection',
         defaults: {
@@ -55,23 +68,23 @@ export class VpnDetection implements INodeType {
             },
         ],
         properties: [
+            // n8n saves only what differs from a default, so a workflow of version 1 left on None holds no
+            // value here, and has to go on finding None.
             {
                 displayName: 'Authentication',
                 name: 'authentication',
                 type: 'options',
-                options: [
-                    {
-                        name: 'None',
-                        value: 'none',
-                        description: 'Tor, relay, country and network, and the VPN flag on only some lookups',
-                    },
-                    {
-                        name: 'API Key',
-                        value: 'apiKey',
-                        description: 'Every field your plan includes. A free key keeps the VPN flag.',
-                    },
-                ],
+                displayOptions: { show: { '@version': [1] } },
+                options: AUTHENTICATIONS,
                 default: 'none',
+            },
+            {
+                displayName: 'Authentication',
+                name: 'authentication',
+                type: 'options',
+                displayOptions: { show: { '@version': [2] } },
+                options: AUTHENTICATIONS,
+                default: 'apiKey',
             },
             {
                 displayName: 'Resource',
@@ -178,8 +191,8 @@ export class VpnDetection implements INodeType {
             if (answer.cap_reached === true) {
                 if (this.continueOnFail()) {
                     // n8n sends an item to the error output only when it holds nothing beside `error` and `details`.
-                    const basics = this.getNode().onError === 'continueErrorOutput' ? 'details' : 'result';
-                    out.push({ json: { error: CAPPED, [basics]: answer }, pairedItem: { item: i } });
+                    const held = this.getNode().onError === 'continueErrorOutput' ? 'details' : 'result';
+                    out.push({ json: { error: CAPPED, [held]: answer }, pairedItem: { item: i } });
                     continue;
                 }
                 throw new NodeOperationError(this.getNode(), CAPPED, {
