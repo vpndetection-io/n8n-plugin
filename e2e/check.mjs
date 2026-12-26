@@ -4,12 +4,6 @@ import { readFileSync } from 'node:fs';
 
 const [file, kind, version] = process.argv.slice(2);
 const text = readFileSync(file, 'utf8');
-if (kind === 'stub-nokey') {
-    // n8n refuses to run a node that lacks its credential, so there is no run to read.
-    const asked = /credential/i.test(text) && !text.includes('"is_tor"');
-    console.log(`${asked ? 'ok' : 'FAIL'}: a new node with no credential asks for one, and looks nothing up${asked ? '' : `: ${text.slice(-600)}`}`);
-    process.exit(asked ? 0 : 1);
-}
 // The run's JSON starts and ends at a line's start; a workflow a node stops prints its error after it.
 const start = text.indexOf('\n{') + 1;
 const runData = JSON.parse(text.slice(start, text.indexOf('\n}', start) + 2)).data.resultData.runData;
@@ -35,6 +29,8 @@ const checks = kind === 'keyed' ? [
     ['Each row', (j, e, run) => run.data.main[0].length === 3 && j.error === 'Nothing to look up' && run.data.main[0][2].json.ip === '1.1.1.1', 'a row with no address fails alone, and the others are looked up'],
     ['Each row', (j, e, run) => run.data.main[0][1]?.json.error === '"myip" is not an IP address', "a word the API answers for the caller's own address fails the item"],
     ['Capped, stopping', (j, e) => e?.message === CAPPED, 'without Continue On Fail a capped answer stops the workflow'],
+] : kind === 'stub-nokey' ? [
+    ['Untouched', (j, e) => e?.message === 'Node does not have any credentials set', 'a new node left as it comes asks for a credential'],
 ] : kind === 'stub-spent' ? [
     ['Spent day, stopping', (j, e) => e?.message === SPENT, "a spent day stops the workflow under the API's own words"],
 ] : [
