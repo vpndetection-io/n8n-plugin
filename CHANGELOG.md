@@ -2,6 +2,17 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 0.3.0 - 2026-12-29
+
+### Features
+
+- Start a new node on API Key, so it asks for a credential. On None, its answers stopped saying whether an address is a VPN's after a few lookups. A node already in a workflow stays as it is ([`05230ed`](https://github.com/vpndetection-io/n8n-plugin/commit/05230edeb39aabe20a1087cdd4e8542be83c0454))
+
+### Fixes
+
+- Name the **IP lookup** permission in the credential, as the console calls it ([`05230ed`](https://github.com/vpndetection-io/n8n-plugin/commit/05230edeb39aabe20a1087cdd4e8542be83c0454))
+- Say that your organization's quota is used up when it is ([`05230ed`](https://github.com/vpndetection-io/n8n-plugin/commit/05230edeb39aabe20a1087cdd4e8542be83c0454))
+
 ## 0.2.0 - 2026-12-23
 
 ### Features
